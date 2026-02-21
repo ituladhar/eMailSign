@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramount Wireless | Signature Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .preview-container {
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0056b3 !important;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+        .copy-notification {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .copy-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+    <!-- Chosen Palette: Paramount Corporate (Slate, Blue, White) -->
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-4 px-6 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 w-8 h-8 rounded flex items-center justify-center text-white font-bold">P</div>
+                <h1 class="text-lg font-bold text-slate-900 tracking-tight">Paramount<span class="text-blue-600">Wireless</span> Identity Builder</h1>
+            </div>
+            <div class="text-xs font-medium text-slate-400 uppercase tracking-widest">Standard v2.1</div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6 lg:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left: Controls -->
+            <div class="lg:col-span-5 space-y-6">
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-6 flex items-center">
+                        <span class="mr-2">&#9998;</span> Personal Details
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Full Name</label>
+                            <input type="text" id="input-name" value="Alex Rivera" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm transition-all" placeholder="Enter name...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Job Title</label>
+                            <input type="text" id="input-title" value="Market Lead" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm transition-all" placeholder="Enter title...">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Market / Office</label>
+                            <input type="text" id="input-market" value="Northeast Region" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm transition-all" placeholder="Enter market...">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Email Address</label>
+                                <input type="email" id="input-email" value="alex.r@paramount-wireless.com" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Phone (Optional)</label>
+                                <input type="text" id="input-phone" value="5550000000" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm transition-all" placeholder="10-digit number">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-6 flex items-center">
+                        <span class="mr-2">&#9878;</span> Compliance Settings
+                    </h2>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Privacy & Confidentiality Text</label>
+                        <textarea id="input-disclaimer" rows="4" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs leading-relaxed transition-all">This communication is intended solely for the addressee and may contain proprietary information. Unauthorized use, disclosure, or distribution is prohibited. If you received this in error, please notify the sender and delete the original message.</textarea>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right: Preview -->
+            <div class="lg:col-span-7">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-full">
+                    <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-xl">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Live Preview</span>
+                        <div class="flex space-x-2">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-300"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-amber-300"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-300"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow p-8 preview-container flex items-center justify-center min-h-[350px]">
+                        <div id="signature-preview" class="bg-white p-6 shadow-xl border border-white rounded-sm ring-1 ring-slate-200/50">
+                            <!-- Signature Render Start -->
+                            <table id="target-table" cellpadding="0" cellspacing="0" border="0" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #374151; line-height: 1.2; background: white;">
+                                <tr>
+                                    <td style="padding: 5px 0;">
+                                        <table cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td width="85" style="vertical-align: middle; padding-right: 15px;">
+                                                    <img src="https://s12.gifyu.com/images/b39dH.png" width="75" alt="Logo" style="display: block; border: 0; outline: none;">
+                                                </td>
+                                                <td style="vertical-align: middle;">
+                                                    <div id="prev-name" style="margin: 0; font-size: 16px; font-weight: 700; color: #111827; letter-spacing: -0.2px;">Alex Rivera</div>
+                                                    <div id="prev-title" style="margin: 1px 0 3px 0; font-size: 13px; font-weight: 600; color: #0056b3; letter-spacing: 0.2px;">Market Lead</div>
+                                                    <div style="margin: 0 0 4px 0; font-size: 13px; color: #4b5563;">
+                                                        <span id="prev-market">Northeast Region</span> <span style="color: #d1d5db; margin: 0 2px;">|</span> Paramount Wireless
+                                                    </div>
+                                                    <div style="font-size: 13px;">
+                                                        <a id="prev-email-link" href="mailto:alex.r@paramount-wireless.com" style="color: #4b5563; text-decoration: none;">alex.r@paramount-wireless.com</a>
+                                                        <span id="phone-separator" style="color: #d1d5db; margin: 0 4px; display: none;">&bull;</span>
+                                                        <span id="prev-phone" style="color: #4b5563; display: none;"></span>
+                                                    </div>
+                                                    <div style="font-size: 13px; margin-top: 2px;">
+                                                        <a href="https://www.paramountwirelessusa.com/" style="color: #0056b3; text-decoration: none; font-weight: 600;">paramountwirelessusa.com</a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding-top: 12px;">
+                                        <p style="margin: 0; font-size: 10px; line-height: 1.5; color: #9ca3af; font-style: normal; max-width: 520px;">
+                                            <span style="color: #6b7280; font-weight: 600;">Privacy & Confidentiality:</span> <span id="prev-disclaimer">This communication is intended solely for the addressee and may contain proprietary information. Unauthorized use, disclosure, or distribution is prohibited. If you received this in error, please notify the sender and delete the original message.</span>
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                            <!-- Signature Render End -->
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 border-t border-slate-100 flex flex-col items-center space-y-4 rounded-b-xl">
+                        <button id="copy-btn" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-3 px-6 rounded-lg transition-all flex items-center justify-center space-x-2 shadow-lg shadow-blue-200">
+                            <span>&#10066;</span>
+                            <span>Copy Signature for Outlook</span>
+                        </button>
+                        <p class="text-[10px] text-slate-400 font-medium">Click copy, then paste directly into your Outlook signature settings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-2xl copy-notification flex items-center space-x-2 z-[100]">
+        <span class="text-green-400 font-bold">&#10003;</span>
+        <span>Signature copied to clipboard!</span>
+    </div>
+
+    <script>
+        const fields = {
+            'input-name': 'prev-name',
+            'input-title': 'prev-title',
+            'input-market': 'prev-market',
+            'input-email': 'prev-email-link',
+            'input-phone': 'prev-phone',
+            'input-disclaimer': 'prev-disclaimer'
+        };
+
+        const formatPhoneNumber = (val) => {
+            const cleaned = ('' + val).replace(/\D/g, '');
+            const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+            if (match) {
+                return '(' + match[1] + ') ' + match[2] + '-' + match[3];
+            }
+            if (cleaned.length > 6) {
+                return `(${cleaned.substring(0, 3)}) ${cleaned.substring(3, 6)}-${cleaned.substring(6, 10)}`;
+            } else if (cleaned.length > 3) {
+                return `(${cleaned.substring(0, 3)}) ${cleaned.substring(3, 6)}`;
+            } else if (cleaned.length > 0) {
+                return `(${cleaned.substring(0, 3)}`;
+            }
+            return cleaned;
+        };
+
+        const updatePreview = () => {
+            Object.keys(fields).forEach(inputId => {
+                const inputEl = document.getElementById(inputId);
+                const prevEl = document.getElementById(fields[inputId]);
+                
+                if (inputId === 'input-email') {
+                    prevEl.textContent = inputEl.value;
+                    prevEl.href = `mailto:${inputEl.value}`;
+                } else if (inputId === 'input-phone') {
+                    const separator = document.getElementById('phone-separator');
+                    const formatted = formatPhoneNumber(inputEl.value);
+                    if (inputEl.value.trim() !== '') {
+                        prevEl.textContent = formatted;
+                        prevEl.style.display = 'inline';
+                        separator.style.display = 'inline';
+                    } else {
+                        prevEl.style.display = 'none';
+                        separator.style.display = 'none';
+                    }
+                } else {
+                    prevEl.textContent = inputEl.value;
+                }
+            });
+        };
+
+        Object.keys(fields).forEach(id => {
+            document.getElementById(id).addEventListener('input', updatePreview);
+        });
+
+        const copyBtn = document.getElementById('copy-btn');
+        const toast = document.getElementById('toast');
+
+        copyBtn.addEventListener('click', async () => {
+            const signature = document.getElementById('target-table');
+            try {
+                const range = document.createRange();
+                range.selectNode(signature);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                const successful = document.execCommand('copy');
+                selection.removeAllRanges();
+
+                if (successful) {
+                    toast.classList.add('show');
+                    copyBtn.innerHTML = '<span>&#10003;</span><span>Copied!</span>';
+                    copyBtn.classList.replace('bg-blue-600', 'bg-green-600');
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                        copyBtn.innerHTML = '<span>&#10066;</span><span>Copy Signature for Outlook</span>';
+                        copyBtn.classList.replace('bg-green-600', 'bg-blue-600');
+                    }, 3000);
+                }
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+        });
+
+        updatePreview();
+    </script>
+</body>
+</html>
